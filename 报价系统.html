@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文字匠心传媒 - 智能报价系统</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd700, #ff8c00, #ff6347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .slogan {
+            color: rgba(255,255,255,0.7);
+            font-size: 16px;
+            letter-spacing: 3px;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-title {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #ffd700, #ff6347);
+            border-radius: 2px;
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* 选择按钮组 */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-option {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .btn-option:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .btn-option.active {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 99, 71, 0.2));
+            color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        /* 输入框 */
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* 版本选择卡片 */
+        .version-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .version-card {
+            padding: 20px 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .version-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .version-card.active {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 99, 71, 0.15));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .version-name {
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .version-card.active .version-name {
+            color: #ffd700;
+        }
+
+        .version-desc {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, #ffd700, #ff6347);
+            border-radius: 20px;
+            font-size: 11px;
+            color: #1a1a2e;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* 附加服务 */
+        .addon-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .addon-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .addon-item:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .addon-item.has-input {
+            flex-wrap: wrap;
+        }
+
+        .addon-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .addon-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .addon-checkbox.checked {
+            background: linear-gradient(135deg, #ffd700, #ff6347);
+            border-color: #ffd700;
+        }
+
+        .addon-checkbox.checked::after {
+            content: '✓';
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .addon-name {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+
+        .addon-price {
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .addon-input {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* 折扣区域 */
+        .discount-section {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 99, 71, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .discount-title {
+            color: #ffd700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .discount-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.2);
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .discount-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff6347);
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .discount-value {
+            text-align: center;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* 报价单 */
+        #quote-card {
+            background: linear-gradient(135deg, #1e1e2f 0%, #252540 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .quote-header {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 99, 71, 0.2));
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .quote-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+
+        .quote-subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+        }
+
+        .quote-body {
+            padding: 25px;
+        }
+
+        .quote-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .quote-row:last-child {
+            border-bottom: none;
+        }
+
+        .quote-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .quote-value {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .quote-section-title {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 20px 0 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        .quote-total-section {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 20px 25px;
+            margin-top: 15px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .quote-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .quote-total-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .quote-total-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+
+        .quote-total-value {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .quote-final-price {
+            font-size: 32px !important;
+            color: #ffd700 !important;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .quote-discount-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #ff6347, #ff4500);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #fff;
+            margin-left: 10px;
+        }
+
+        .quote-footer {
+            text-align: center;
+            padding: 15px;
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* 导出按钮 */
+        .export-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 12px;
+            color: #1a1a2e;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* 价格提示 */
+        .price-hint {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid #ffd700;
+        }
+
+        .price-hint-title {
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .price-hint-text {
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* 动画 */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .price-highlight {
+            animation: pulse 2s infinite;
+        }
+
+        /* 快速预设折扣 */
+        .quick-discount {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quick-discount-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: transparent;
+            color: rgba(255,255,255,0.7);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-discount-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        /* 时间戳 */
+        .timestamp {
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* 定价说明弹窗 */
+        .info-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.7);
+            font-size: 11px;
+            cursor: help;
+            margin-left: 8px;
+        }
+
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip-content {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2a2a4a;
+            padding: 15px;
+            border-radius: 10px;
+            width: 250px;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tooltip:hover .tooltip-content {
+            display: block;
+        }
+
+        .tooltip-content p {
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .version-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 28px;
+            }
+
+            .quote-final-price {
+                font-size: 24px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="logo">✦ 文字匠心传媒 ✦</div>
+            <div class="slogan">专业写作服务 · 品质铸就信赖</div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：配置区 -->
+            <div class="card">
+                <div class="card-title">服务配置</div>
+
+                <!-- 学科选择 -->
+                <div class="form-group">
+                    <label class="form-label">选择学科类型</label>
+                    <div class="btn-group">
+                        <div class="btn-option active" onclick="selectSubject('arts')" id="btn-arts">📚 文科</div>
+                        <div class="btn-option" onclick="selectSubject('science')" id="btn-science">🔬 理科</div>
+                    </div>
+                </div>
+
+                <!-- 学历选择 -->
+                <div class="form-group">
+                    <label class="form-label">选择学历层次</label>
+                    <div class="btn-group">
+                        <div class="btn-option active" onclick="selectDegree('college')" id="btn-college">专科</div>
+                        <div class="btn-option" onclick="selectDegree('bachelor')" id="btn-bachelor">本科</div>
+                    </div>
+                </div>
+
+                <!-- 字数输入 -->
+                <div class="form-group">
+                    <label class="form-label">
+                        论文字数
+                        <span class="tooltip">
+                            <span class="info-icon">?</span>
+                            <div class="tooltip-content">
+                                <p><strong>定价规则：</strong></p>
+                                <p>• 6000字以下：基础价</p>
+                                <p>• 6000-10000字：+10元/千字</p>
+                                <p>• 10000字以上：+20元/千字</p>
+                            </div>
+                        </span>
+                    </label>
+                    <input type="number" id="word-count" placeholder="请输入论文字数" oninput="calculatePrice()">
+                </div>
+
+                <!-- 版本选择 -->
+                <div class="form-group">
+                    <label class="form-label">选择服务版本</label>
+                    <div class="version-cards">
+                        <div class="version-card active" onclick="selectVersion('normal')" id="version-normal">
+                            <div class="version-name">普通版</div>
+                            <div class="version-desc">不含修改</div>
+                        </div>
+                        <div class="version-card" onclick="selectVersion('standard')" id="version-standard">
+                            <div class="version-name">标准版</div>
+                            <div class="version-desc">含1次修改</div>
+                            <div class="version-badge">推荐</div>
+                        </div>
+                        <div class="version-card" onclick="selectVersion('custom')" id="version-custom">
+                            <div class="version-name">定制版</div>
+                            <div class="version-desc">含3次修改</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 附加服务 -->
+                <div class="form-group">
+                    <label class="form-label">附加服务（可多选）</label>
+                    <div class="addon-list">
+                        <div class="addon-item" onclick="toggleAddon('kaitibaogao')">
+                            <div class="addon-left">
+                                <div class="addon-checkbox" id="check-kaitibaogao"></div>
+                                <span class="addon-name">开题报告</span>
+                            </div>
+                            <span class="addon-price" id="price-kaitibaogao">¥60</span>
+                        </div>
+                        <div class="addon-item" onclick="toggleAddon('renwushu')">
+                            <div class="addon-left">
+                                <div class="addon-checkbox" id="check-renwushu"></div>
+                                <span class="addon-name">任务书</span>
+                            </div>
+                            <span class="addon-price" id="price-renwushu">¥20</span>
+                        </div>
+                        <div class="addon-item" onclick="toggleAddon('waiwenfanyi')">
+                            <div class="addon-left">
+                                <div class="addon-checkbox" id="check-waiwenfanyi"></div>
+                                <span class="addon-name">外文翻译报告</span>
+                            </div>
+                            <span class="addon-price">¥80/套</span>
+                        </div>
+                        <div class="addon-item" onclick="toggleAddon('geshi')">
+                            <div class="addon-left">
+                                <div class="addon-checkbox" id="check-geshi"></div>
+                                <span class="addon-name">格式调整</span>
+                            </div>
+                            <span class="addon-price" id="price-geshi">¥60</span>
+                        </div>
+                        <div class="addon-item" onclick="toggleAddon('chachong')">
+                            <div class="addon-left">
+                                <div class="addon-checkbox" id="check-chachong"></div>
+                                <span class="addon-name">查重降重</span>
+                            </div>
+                            <span class="addon-price">¥10/千字</span>
+                        </div>
+                        <div class="addon-item" onclick="toggleAddon('ailv')">
+                            <div class="addon-left">
+                                <div class="addon-checkbox" id="check-ailv"></div>
+                                <span class="addon-name">AI率降低</span>
+                            </div>
+                            <span class="addon-price">¥10/千字</span>
+                        </div>
+                        <div class="addon-item" onclick="toggleAddon('pptdabian')">
+                            <div class="addon-left">
+                                <div class="addon-checkbox" id="check-pptdabian"></div>
+                                <span class="addon-name">PPT+答辩稿</span>
+                            </div>
+                            <span class="addon-price">¥80/套</span>
+                        </div>
+                        <div class="addon-item has-input" onclick="toggleAddon('fangzhen', event)">
+                            <div class="addon-left" style="width: 100%; justify-content: space-between;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div class="addon-checkbox" id="check-fangzhen"></div>
+                                    <span class="addon-name">仿真/源码/SPSS等</span>
+                                </div>
+                                <span class="addon-price">自定义</span>
+                            </div>
+                            <input type="number" class="addon-input" id="input-fangzhen" placeholder="请输入金额" onclick="event.stopPropagation()" oninput="calculatePrice()">
+                        </div>
+                        <div class="addon-item has-input" onclick="toggleAddon('other', event)">
+                            <div class="addon-left" style="width: 100%; justify-content: space-between;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div class="addon-checkbox" id="check-other"></div>
+                                    <span class="addon-name">其他特殊要求</span>
+                                </div>
+                                <span class="addon-price">自定义</span>
+                            </div>
+                            <input type="number" class="addon-input" id="input-other" placeholder="请输入金额" onclick="event.stopPropagation()" oninput="calculatePrice()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 折扣设置 -->
+                <div class="discount-section">
+                    <div class="discount-title">🎁 优惠折扣</div>
+                    <input type="range" class="discount-slider" id="discount-slider" min="50" max="100" value="100" oninput="updateDiscount()">
+                    <div class="discount-value" id="discount-display">无折扣</div>
+                    <div class="quick-discount">
+                        <button class="quick-discount-btn" onclick="setDiscount(100)">无折扣</button>
+                        <button class="quick-discount-btn" onclick="setDiscount(95)">95折</button>
+                        <button class="quick-discount-btn" onclick="setDiscount(90)">9折</button>
+                        <button class="quick-discount-btn" onclick="setDiscount(85)">85折</button>
+                        <button class="quick-discount-btn" onclick="setDiscount(80)">8折</button>
+                    </div>
+                </div>
+
+                <!-- 定价说明 -->
+                <div class="price-hint">
+                    <div class="price-hint-title">💡 定价说明</div>
+                    <div class="price-hint-text">
+                        • 文科基础价：普通版40元/千字，标准版50元/千字，定制版70元/千字<br>
+                        • 理科基础价：普通版50元/千字，标准版60元/千字，定制版80元/千字<br>
+                        • 字数超过6000字或10000字时，单价会相应提升
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：报价单 -->
+            <div>
+                <div id="quote-card">
+                    <div class="quote-header">
+                        <div class="quote-logo">文字匠心传媒</div>
+                        <div class="quote-subtitle">PROFESSIONAL WRITING SERVICE</div>
+                    </div>
+                    <div class="quote-body">
+                        <div class="quote-section-title">基本信息</div>
+                        <div class="quote-row">
+                            <span class="quote-label">学科类型</span>
+                            <span class="quote-value" id="quote-subject">文科</span>
+                        </div>
+                        <div class="quote-row">
+                            <span class="quote-label">学历层次</span>
+                            <span class="quote-value" id="quote-degree">专科</span>
+                        </div>
+                        <div class="quote-row">
+                            <span class="quote-label">论文字数</span>
+                            <span class="quote-value" id="quote-words">0 字</span>
+                        </div>
+                        <div class="quote-row">
+                            <span class="quote-label">服务版本</span>
+                            <span class="quote-value" id="quote-version">普通版</span>
+                        </div>
+                        <div class="quote-row">
+                            <span class="quote-label">单价</span>
+                            <span class="quote-value" id="quote-unit-price">¥0/千字</span>
+                        </div>
+
+                        <div class="quote-section-title">价格明细</div>
+                        <div class="quote-row">
+                            <span class="quote-label">论文写作费用</span>
+                            <span class="quote-value" id="quote-base-price">¥0</span>
+                        </div>
+                        <div id="addon-details"></div>
+                        <div class="quote-row">
+                            <span class="quote-label">附加服务小计</span>
+                            <span class="quote-value" id="quote-addon-total">¥0</span>
+                        </div>
+                    </div>
+                    <div class="quote-total-section">
+                        <div class="quote-total-row">
+                            <span class="quote-total-label">原价合计</span>
+                            <span class="quote-total-value" id="quote-original-price">¥0</span>
+                        </div>
+                        <div class="quote-total-row">
+                            <span class="quote-total-label">
+                                折扣优惠
+                                <span class="quote-discount-badge" id="discount-badge" style="display: none;">-0%</span>
+                            </span>
+                            <span class="quote-total-value" id="quote-discount-amount" style="color: #ff6347;">-¥0</span>
+                        </div>
+                        <div class="quote-total-row" style="padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.2); margin-top: 10px;">
+                            <span class="quote-total-label" style="font-size: 18px;">最终价格</span>
+                            <span class="quote-total-value quote-final-price price-highlight" id="quote-final-price">¥0</span>
+                        </div>
+                    </div>
+                    <div class="quote-footer">
+                        <div id="quote-timestamp"></div>
+                        报价单有效期：3天 | 最终价格以实际沟通为准
+                    </div>
+                </div>
+
+                <button class="export-btn" onclick="exportQuote()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    导出报价单图片
+                </button>
+
+                <div class="timestamp" id="current-time"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 状态管理
+        let state = {
+            subject: 'arts', // arts or science
+            degree: 'college', // college or bachelor
+            wordCount: 0,
+            version: 'normal', // normal, standard, custom
+            addons: {
+                kaitibaogao: false,
+                renwushu: false,
+                waiwenfanyi: false,
+                geshi: false,
+                chachong: false,
+                ailv: false,
+                pptdabian: false,
+                fangzhen: false,
+                other: false
+            },
+            discount: 100
+        };
+
+        // 定价表
+        const pricing = {
+            arts: {
+                normal: { low: 40, mid: 50, high: 60 },
+                standard: { low: 50, mid: 60, high: 70 },
+                custom: { low: 70, mid: 80, high: 90 }
+            },
+            science: {
+                normal: { low: 50, mid: 60, high: 70 },
+                standard: { low: 60, mid: 70, high: 80 },
+                custom: { low: 80, mid: 90, high: 100 }
+            }
+        };
+
+        // 附加服务价格
+        const addonPricing = {
+            kaitibaogao: { college: 60, bachelor: 70 },
+            renwushu: { college: 20, bachelor: 30 },
+            waiwenfanyi: 80,
+            geshi: { college: 60, bachelor: 80 },
+            chachong: 10, // per 1000 words
+            ailv: 10, // per 1000 words
+            pptdabian: 80
+        };
+
+        // 选择学科
+        function selectSubject(subject) {
+            state.subject = subject;
+            document.getElementById('btn-arts').classList.toggle('active', subject === 'arts');
+            document.getElementById('btn-science').classList.toggle('active', subject === 'science');
+            calculatePrice();
+        }
+
+        // 选择学历
+        function selectDegree(degree) {
+            state.degree = degree;
+            document.getElementById('btn-college').classList.toggle('active', degree === 'college');
+            document.getElementById('btn-bachelor').classList.toggle('active', degree === 'bachelor');
+            
+            // 更新附加服务价格显示
+            document.getElementById('price-kaitibaogao').textContent = '¥' + addonPricing.kaitibaogao[degree];
+            document.getElementById('price-renwushu').textContent = '¥' + addonPricing.renwushu[degree];
+            document.getElementById('price-geshi').textContent = '¥' + addonPricing.geshi[degree];
+            
+            calculatePrice();
+        }
+
+        // 选择版本
+        function selectVersion(version) {
+            state.version = version;
+            document.getElementById('version-normal').classList.toggle('active', version === 'normal');
+            document.getElementById('version-standard').classList.toggle('active', version === 'standard');
+            document.getElementById('version-custom').classList.toggle('active', version === 'custom');
+            calculatePrice();
+        }
+
+        // 切换附加服务
+        function toggleAddon(addon, event) {
+            if (event && event.target.tagName === 'INPUT') return;
+            
+            state.addons[addon] = !state.addons[addon];
+            document.getElementById('check-' + addon).classList.toggle('checked', state.addons[addon]);
+            calculatePrice();
+        }
+
+        // 更新折扣
+        function updateDiscount() {
+            const slider = document.getElementById('discount-slider');
+            state.discount = parseInt(slider.value);
+            
+            const display = document.getElementById('discount-display');
+            if (state.discount === 100) {
+                display.textContent = '无折扣';
+            } else {
+                display.textContent = (state.discount / 10).toFixed(1) + ' 折';
+            }
+            
+            calculatePrice();
+        }
+
+        // 设置快捷折扣
+        function setDiscount(value) {
+            document.getElementById('discount-slider').value = value;
+            updateDiscount();
+        }
+
+        // 获取单价
+        function getUnitPrice() {
+            const wordCount = state.wordCount;
+            const priceTable = pricing[state.subject][state.version];
+            
+            if (wordCount < 6000) {
+                return priceTable.low;
+            } else if (wordCount <= 10000) {
+                return priceTable.mid;
+            } else {
+                return priceTable.high;
+            }
+        }
+
+        // 计算价格
+        function calculatePrice() {
+            state.wordCount = parseInt(document.getElementById('word-count').value) || 0;
+            
+            // 计算基础价格
+            const unitPrice = getUnitPrice();
+            const basePrice = Math.ceil(state.wordCount / 1000) * unitPrice;
+            
+            // 计算附加服务
+            let addonTotal = 0;
+            let addonDetails = [];
+            
+            if (state.addons.kaitibaogao) {
+                const price = addonPricing.kaitibaogao[state.degree];
+                addonTotal += price;
+                addonDetails.push({ name: '开题报告', price: price });
+            }
+            if (state.addons.renwushu) {
+                const price = addonPricing.renwushu[state.degree];
+                addonTotal += price;
+                addonDetails.push({ name: '任务书', price: price });
+            }
+            if (state.addons.waiwenfanyi) {
+                addonTotal += addonPricing.waiwenfanyi;
+                addonDetails.push({ name: '外文翻译报告', price: 80 });
+            }
+            if (state.addons.geshi) {
+                const price = addonPricing.geshi[state.degree];
+                addonTotal += price;
+                addonDetails.push({ name: '格式调整', price: price });
+            }
+            if (state.addons.chachong) {
+                const price = Math.ceil(state.wordCount / 1000) * addonPricing.chachong;
+                addonTotal += price;
+                addonDetails.push({ name: '查重降重', price: price });
+            }
+            if (state.addons.ailv) {
+                const price = Math.ceil(state.wordCount / 1000) * addonPricing.ailv;
+                addonTotal += price;
+                addonDetails.push({ name: 'AI率降低', price: price });
+            }
+            if (state.addons.pptdabian) {
+                addonTotal += addonPricing.pptdabian;
+                addonDetails.push({ name: 'PPT+答辩稿', price: 80 });
+            }
+            if (state.addons.fangzhen) {
+                const customPrice = parseInt(document.getElementById('input-fangzhen').value) || 0;
+                addonTotal += customPrice;
+                if (customPrice > 0) {
+                    addonDetails.push({ name: '仿真/源码/SPSS', price: customPrice });
+                }
+            }
+            if (state.addons.other) {
+                const customPrice = parseInt(document.getElementById('input-other').value) || 0;
+                addonTotal += customPrice;
+                if (customPrice > 0) {
+                    addonDetails.push({ name: '其他特殊要求', price: customPrice });
+                }
+            }
+            
+            // 计算总价
+            const originalPrice = basePrice + addonTotal;
+            const discountAmount = originalPrice * (1 - state.discount / 100);
+            const finalPrice = originalPrice - discountAmount;
+            
+            // 更新报价单显示
+            updateQuote({
+                subject: state.subject === 'arts' ? '文科' : '理科',
+                degree: state.degree === 'college' ? '专科' : '本科',
+                wordCount: state.wordCount,
+                version: state.version === 'normal' ? '普通版（不含修改）' : 
+                         state.version === 'standard' ? '标准版（含1次修改）' : '定制版（含3次修改）',
+                unitPrice: unitPrice,
+                basePrice: basePrice,
+                addonDetails: addonDetails,
+                addonTotal: addonTotal,
+                originalPrice: originalPrice,
+                discountPercent: state.discount,
+                discountAmount: discountAmount,
+                finalPrice: finalPrice
+            });
+        }
+
+        // 更新报价单
+        function updateQuote(data) {
+            document.getElementById('quote-subject').textContent = data.subject;
+            document.getElementById('quote-degree').textContent = data.degree;
+            document.getElementById('quote-words').textContent = data.wordCount.toLocaleString() + ' 字';
+            document.getElementById('quote-version').textContent = data.version;
+            document.getElementById('quote-unit-price').textContent = '¥' + data.unitPrice + '/千字';
+            document.getElementById('quote-base-price').textContent = '¥' + data.basePrice.toLocaleString();
+            
+            // 更新附加服务明细
+            const addonDetailsEl = document.getElementById('addon-details');
+            addonDetailsEl.innerHTML = data.addonDetails.map(item => `
+                <div class="quote-row">
+                    <span class="quote-label">${item.name}</span>
+                    <span class="quote-value">¥${item.price.toLocaleString()}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('quote-addon-total').textContent = '¥' + data.addonTotal.toLocaleString();
+            document.getElementById('quote-original-price').textContent = '¥' + data.originalPrice.toLocaleString();
+            
+            // 折扣显示
+            const discountBadge = document.getElementById('discount-badge');
+            if (data.discountPercent < 100) {
+                discountBadge.style.display = 'inline-block';
+                discountBadge.textContent = '-' + (100 - data.discountPercent) + '%';
+            } else {
+                discountBadge.style.display = 'none';
+            }
+            
+            document.getElementById('quote-discount-amount').textContent = '-¥' + Math.round(data.discountAmount).toLocaleString();
+            document.getElementById('quote-final-price').textContent = '¥' + Math.round(data.finalPrice).toLocaleString();
+            
+            // 更新时间戳
+            const now = new Date();
+            document.getElementById('quote-timestamp').textContent = 
+                '报价时间：' + now.toLocaleString('zh-CN');
+        }
+
+        // 导出报价单
+        function exportQuote() {
+            const quoteCard = document.getElementById('quote-card');
+            
+            html2canvas(quoteCard, {
+                backgroundColor: '#1e1e2f',
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = '文字匠心传媒-报价单-' + new Date().getTime() + '.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        // 更新当前时间
+        function updateCurrentTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = 
+                '当前时间：' + now.toLocaleString('zh-CN');
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            calculatePrice();
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+        });
+    </script>
+</body>
+</html>
